@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#2b4acb">
+<meta name="description" content="HSK1 Mandarin flashcards: pinyin, meaning and example sentences.">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="HSK1">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+<script>
+  // Apply saved theme before paint to avoid a flash.
+  (function(){
+    try {
+      var t = localStorage.getItem('hsk1-theme');
+      if (!t) t = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      document.documentElement.setAttribute('data-theme', t);
+    } catch (e) {}
+  })();
+</script>
+<title>HSK1 Flashcards</title>
+</head>
+<body>
+<div id="app">
+  <div class="top">
+    <h1>HSK1 Flashcards</h1>
+    <div class="row">
+      <div class="batches row" id="batches"></div>
+      <button class="btn small" id="theme" onclick="toggleTheme()">Dark mode</button>
+    </div>
+  </div>
+  <div class="stats"><span id="prog"></span></div>
+  <div class="bar"><div id="fill"></div></div>
+
+  <div id="done" class="done" style="display:none"></div>
+
+  <div class="scene" id="scene" onclick="tapCard()">
+    <div class="card3d" id="c3d">
+      <div class="face front">
+        <div class="tag" id="fTag"></div>
+        <div class="hanzi" id="fHanzi"></div>
+        <div class="pin hidden" id="fPin"></div>
+        <div class="mean hidden" id="fMean"></div>
+        <div class="hint" id="fHint"></div>
+      </div>
+      <div class="face back">
+        <div class="tag">Example</div>
+        <div class="zh" id="bZh"></div>
+        <div class="pin" id="bPin"></div>
+        <div class="mean" id="bEn"></div>
+      </div>
+    </div>
+    <div class="sheen" id="sheen"></div>
+  </div>
+
+  <div class="actions" id="actions">
+    <button class="btn bad" id="missBtn" onclick="answer(false)">Missed (←)</button>
+    <button class="btn ok" id="gotBtn" onclick="answer(true)">Got it (→)</button>
+  </div>
+
+  <section class="panel" aria-label="Statistics">
+    <h3>Your progress</h3>
+    <div class="seg"><div class="m" id="segM"></div><div class="l" id="segL"></div></div>
+    <div class="legend" id="legend"></div>
+    <div class="kpis">
+      <div class="kpi"><b id="kAcc">–</b><span>Accuracy</span></div>
+      <div class="kpi"><b id="kSess">0/0</b><span>This session</span></div>
+      <div class="kpi"><b id="kStreak">0</b><span>Streak</span></div>
+      <div class="kpi"><b id="kBest">0</b><span>Best streak</span></div>
+    </div>
+    <div class="batchbars">
+      <div><span id="tP1">P1</span><div class="bar"><div id="bP1"></div></div></div>
+      <div><span id="tP2">P2</span><div class="bar"><div id="bP2"></div></div></div>
+    </div>
+    <div>
+      <h3>Trouble words</h3>
+      <ol class="hard" id="hard"></ol>
+    </div>
+  </section>
+
+  <div class="foot">
+    <span class="keys">Space / ↑ / ↓ / tap = next stage · → / 1 = got it · ← / 2 = missed</span>
+    <button class="btn small" id="reset" onclick="resetAll()">Reset all progress</button>
+  </div>
+</div>
+
+<script src="words.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
